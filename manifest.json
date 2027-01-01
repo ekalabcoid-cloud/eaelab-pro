@@ -1,0 +1,5 @@
+{
+  "name": "EKALAB - Wahana Eco Lab", "short_name": "EKALAB", "lang": "id", "start_url": "./", "scope": "./", "display": "standalone",
+  "background_color": "#F5F8F7", "theme_color": "#0B5FA5",
+  "icons": [{ "src": "img/ikon-192.png", "sizes": "192x192", "type": "image/png" }, { "src": "img/ikon-512.png", "sizes": "512x512", "type": "image/png" }]
+}
