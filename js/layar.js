@@ -174,9 +174,8 @@ function isianPesanan(x) {
   var min = Number(D.setelan.biaya_min), daftar = function (j) { return D.perusahaan.filter(function (p) { return p.jenis === j; }).map(function (p) { return p.nama; }).sort(); };
   return h`<div class="f"><label for="customer">Customer</label><input id="customer" name="customer" list="dc" autocomplete="off" maxlength="120" value="${x.customer}" required><datalist id="dc">${daftar('customer').map(function (n) { return h`<option value="${n}">`; })}</datalist></div>
   <div class="f"><label for="tenant">Tenant</label><input id="tenant" name="tenant" list="dt" autocomplete="off" maxlength="120" value="${x.tenant}" required><datalist id="dt">${daftar('tenant').map(function (n) { return h`<option value="${n}">`; })}</datalist><small>Pilih dari daftar, atau ketik nama baru.</small></div>
-  <div class="dua"><div class="f"><label for="sampel">Jumlah sampel</label><input id="sampel" name="sampel" inputmode="numeric" autocomplete="off" value="${x.sampel || ''}" data-input="angka" required></div>
-  <div class="f"><label for="biaya">Biaya total (Rp)</label><input id="biaya" name="biaya" inputmode="numeric" autocomplete="off" value="${x.biaya ? H.angka(x.biaya) : ''}" data-input="biaya" required><small id="porsi" aria-live="polite">${infoPorsi(x.biaya, x.persen)}</small></div></div>
-  <p class="mut">Biaya minimal ${H.rp(min)}.</p>`;
+  <div class="dua"><div class="f"><label for="sampel">Jumlah sampel</label><input id="sampel" name="sampel" inputmode="numeric" autocomplete="off" value="${x.sampel || ''}" data-input="angka" aria-describedby="ketsampel" required><small id="ketsampel">Banyaknya sampel, contoh: 5.</small></div>
+  <div class="f"><label for="biaya">Biaya total (Rp)</label><input id="biaya" name="biaya" inputmode="numeric" autocomplete="off" value="${x.biaya ? H.angka(x.biaya) : ''}" data-input="biaya" aria-describedby="ketbiaya" required><small id="ketbiaya">Minimal ${H.rp(min)}.</small><small id="porsi" aria-live="polite">${infoPorsi(x.biaya, x.persen)}</small></div></div>`;
 }
 function infoPorsi(b, persen) { var p = Number(persen || D.setelan.persen_pihak1), p1 = Math.round((b || 0) * p / 100); return b ? 'EKALAB ' + H.rp(p1) + ', Eco Lab ' + H.rp(b - p1) : 'Porsi kedua pihak dihitung otomatis.'; }
 function keAngka(s) { return Number(String(s).replace(/\D/g, '')) || 0; }
