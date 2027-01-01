@@ -190,12 +190,17 @@ document.addEventListener('submit', function (e) { var f = KIRIM[e.target.getAtt
 ['input', 'change'].forEach(function (ev) { document.addEventListener(ev, function (e) { var n = e.target.getAttribute && e.target.getAttribute('data-' + ev); if (n && UBAH[n]) UBAH[n](e.target); }); });
 
 /* ---------- masuk, keluar, mulai */
+var LOGO = '<path d="M0 145 145 0l44 43L44 188z"/><path d="M29 217 217 29l44 44L73 261z"/><path d="M102 247 247 102l43 44-144 145z"/><path class="aksen" d="m185 16 36-36 43 43-36 36z"/><path class="aksen ekor" d="m26 267 36-36 43 43-36 36z"/>';
+/** Bingkai halaman masuk: panel merek di kiri (di atas pada HP), formulir di kanan. */
+function bingkaiMasuk(form) {
+  var logo = function (k) { return new Html('<svg class="' + k + '" viewBox="-4 -24 298 338" aria-hidden="true">' + LOGO + '</svg>'); };
+  return h`<div class="gerbang"><header class="papan">${logo('hias')}<div class="papan-merek">${logo('logo')}<span><b>EKALAB</b><span>Wahana Eco Lab</span></span></div><p class="papan-judul">Kerjasama pengujian laboratorium dalam satu tempat.</p><p class="papan-ket">Pesanan, LHU, invoice, dan rekonsiliasi.</p></header><main class="masuk">${form}</main></div>`;
+}
 function layarMasuk(info) {
-  pasang($('#app'), h`<div class="masuk"><form data-kirim="masuk" autocomplete="on"><div class="merek"><b>EKALAB</b><span class="mut">Wahana Eco Lab</span></div>
-  ${info && h`<p class="mut">${info}</p>`}
+  pasang($('#app'), bingkaiMasuk(h`<form data-kirim="masuk" autocomplete="on"><div><h1>Masuk</h1><p class="mut">${info || 'Gunakan akun yang diberikan Admin.'}</p></div>
   <div class="f"><label for="username">Username</label><input id="username" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required></div>
   <div class="f"><label for="sandi">Sandi</label>${isianSandi('sandi', 'current-password')}</div>
-  <p class="galat" hidden></p><button class="tb hijau" type="submit">Masuk</button></form></div>`);
+  <p class="galat" hidden></p><button class="tb hijau" type="submit">Masuk</button><p class="mut kaki-masuk">Lupa sandi? Hubungi Admin untuk mengatur ulang.</p></form>`));
   document.title = 'Masuk · EKALAB'; $('#username').focus();
 }
 function isianSandi(id, ac) { return h`<div class="sandi"><input id="${id}" name="${id}" type="password" autocomplete="${ac}" required><button type="button" data-klik="lihatSandi" aria-label="Tampilkan sandi">Lihat</button></div>`; }
@@ -220,7 +225,7 @@ function layarGanti(wajib) {
 Aplikasi.wajibGanti = function () {
   if ($('form[data-kirim=gantiSandi]')) return;
   Dialog.tutup();
-  pasang($('#app'), h`<div class="masuk"><form data-kirim="gantiSandi"><div><h1>Buat sandi baru</h1><p class="mut">Sandi awal hanya dipakai sekali. Setelah ini, hanya Anda yang mengetahui sandi Anda.</p></div>${layarGanti(true)}<button class="tb hijau" type="submit">Simpan dan lanjut</button><button class="tautan" type="button" data-klik="keluar">Keluar</button></form></div>`);
+  pasang($('#app'), bingkaiMasuk(h`<form data-kirim="gantiSandi"><div><h1>Buat sandi baru</h1><p class="mut">Sandi awal hanya dipakai sekali. Setelah ini, hanya Anda yang mengetahui sandi Anda.</p></div>${layarGanti(true)}<button class="tb hijau" type="submit">Simpan dan lanjut</button><button class="tautan" type="button" data-klik="keluar">Keluar</button></form>`));
 };
 KIRIM.gantiSandi = function (f, b) {
   kerjakan(b, function () {

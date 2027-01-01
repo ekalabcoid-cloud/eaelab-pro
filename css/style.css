@@ -112,7 +112,15 @@ dialog iframe, dialog img { width: 100%; border: 0; border-radius: 8px; backgrou
 @keyframes geser { from { transform: translateX(-100%); } to { transform: translateX(350%); } }
 
 /* masuk */
-.masuk { min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; padding: 24px 16px; } .masuk form { width: min(400px, 100%); display: grid; gap: 20px; } .masuk .merek { padding: 0; } .masuk .merek b { font-size: 38px; }
+.masuk { min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; padding: 24px 16px; } .masuk form { width: min(400px, 100%); display: grid; gap: 20px; }
+.masuk h1 { font-size: 32px; line-height: 1.15; letter-spacing: -.01em; margin-bottom: 6px; } .masuk .tb { min-height: 50px; } .kaki-masuk { font-size: 15px; }
+.gerbang { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 13fr); min-height: 100vh; min-height: 100dvh; background: var(--panel); }
+.papan { position: relative; overflow: hidden; display: flex; flex-direction: column; padding: clamp(28px, 4vw, 56px); background: #0B4F8C; color: #FFFFFF; }
+.papan > * { position: relative; } .papan svg { fill: #FFFFFF; } .papan .aksen { fill: #4CC38A; }
+.papan-merek { display: flex; align-items: center; gap: 14px; margin-bottom: auto; } .papan-merek .logo { width: 46px; flex: none; } .papan-merek span { display: block; } .papan-merek b { display: block; font-size: 25px; line-height: 1.1; } .papan-merek span span { color: #D3E5F5; }
+.papan-judul { max-width: 15ch; font-size: clamp(30px, 3.4vw, 46px); line-height: 1.1; font-weight: 600; letter-spacing: -.015em; text-wrap: balance; } .papan-ket { margin-top: 14px; color: #D3E5F5; font-size: 18px; }
+.papan .hias { position: absolute; width: min(125%, 760px); right: -34%; top: 4%; fill: #1561A4; } .papan .hias .aksen { fill: #12806B; } .papan .hias .ekor { display: none; }
+@media (max-width: 860px) { .gerbang { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; } .papan { padding: 22px 20px; } .papan-merek { margin: 0; } .papan-judul, .papan-ket { display: none; } .papan .hias { width: 250px; right: -110px; top: -90px; } .gerbang .masuk { min-height: 0; place-items: start center; padding: 36px 20px; } }
 .sandi { position: relative; } .sandi input { padding-right: 86px !important; } .sandi button { position: absolute; right: 4px; top: 4px; min-height: 40px; padding: 0 12px; border: 0; background: none; color: var(--blue); font-weight: 600; cursor: pointer; }
 .tulang { display: grid; gap: 18px; } .tulang i { display: block; border-radius: 12px; background: var(--line); opacity: .6; animation: denyut 1.2s ease-in-out infinite alternate; } @keyframes denyut { to { opacity: .3; } }
 
