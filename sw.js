@@ -1,5 +1,5 @@
 /* Menyimpan berkas tampilan supaya aplikasi terbuka seketika. Data dari API tidak pernah disimpan di sini. */
-var VERSI = 'ekalab-1.2.2';
+var VERSI = 'ekalab-1.2.3';
 var ASET = ['./', 'index.html', 'css/style.css', 'js/config.js', 'js/inti.js', 'js/hitung.js', 'js/layar.js', 'js/admin.js', 'js/pdf.js', 'js/vendor/jspdf.min.js', 'js/vendor/huruf-pdf.js', 'fonts/figtree.woff2', 'img/ikon-192.png', 'manifest.json'];
 self.addEventListener('install', function (e) { e.waitUntil(caches.open(VERSI).then(function (c) { return c.addAll(ASET.map(function (u) { return new Request(u, { cache: 'reload' }); })); }).then(function () { return self.skipWaiting(); })); });
 self.addEventListener('activate', function (e) { e.waitUntil(caches.keys().then(function (k) { return Promise.all(k.filter(function (n) { return n.indexOf('ekalab-') === 0 && n !== VERSI; }).map(function (n) { return caches.delete(n); })); }).then(function () { return self.clients.claim(); })); });

@@ -30,7 +30,7 @@ var Kerangka = {
   },
   tautan: function (x, kini) { return h`<a href="#/${x[0]}" ${new Html(x[0] === kini ? 'aria-current="page"' : '')}><span>${x[1]}</span>${x[2] > 0 && h`<span class="lencana">${x[2]}</span>`}</a>`; },
   semua: function () {
-    return h`<div class="atas"><b>EKALAB</b><span class="mut">${D.saya.nama}</span></div><div class="rangka"><aside class="sisi"><div class="merek"><b>EKALAB</b><span class="mut">Wahana Eco Lab</span></div><nav class="menu" id="menu" aria-label="Menu utama"></nav>${Kerangka.akun()}</aside><main class="utama"><div class="isi" id="isi"></div></main></div><nav class="bawah" id="bawah" aria-label="Menu cepat"></nav>`;
+    return h`<div class="atas"><b>EAELAB Pro</b><span class="mut">${D.saya.nama}</span></div><div class="rangka"><aside class="sisi"><div class="merek"><b>EAELAB Pro</b><span class="mut">Laboratorium Lingkungan</span></div><nav class="menu" id="menu" aria-label="Menu utama"></nav>${Kerangka.akun()}</aside><main class="utama"><div class="isi" id="isi"></div></main></div><nav class="bawah" id="bawah" aria-label="Menu cepat"></nav>`;
   },
   akun: function () { return h`<div class="akun"><div><div class="tebal">${D.saya.nama}</div><div class="mut">${{ ADMIN: 'Admin', EKALAB: 'EKALAB', ECOLAB: 'Wahana Eco Lab' }[D.peran]}</div></div>${pilihTema()}<div class="baris" style="gap:16px"><button class="tautan" type="button" data-klik="gantiSandi">Ganti sandi</button><button class="tautan" type="button" data-klik="keluar">Keluar</button></div></div>`; },
   menu: function (nama) {

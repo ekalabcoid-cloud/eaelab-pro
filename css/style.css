@@ -1,4 +1,4 @@
-/* EKALAB - Wahana Eco Lab. Warna mengikuti rancangan tampilan: hijau untuk aksi dan lunas, biru untuk menu dan tautan, jingga untuk belum dibayar. */
+/* EAELAB Pro. Warna mengikuti rancangan tampilan: hijau untuk aksi dan lunas, biru untuk menu dan tautan, jingga untuk belum dibayar. */
 @font-face { font-family: Figtree; src: url(../fonts/figtree.woff2) format('woff2'); font-weight: 300 900; font-display: swap; }
 :root { --bg: #F5F8F7; --panel: #FFFFFF; --ink: #10242B; --mut: #4C626A; --line: #D8E2E0; --green: #0B7A4B; --greens: #E2F2EA; --blue: #0B5FA5; --blues: #E4EFF9; --warn: #A34A00; --warns: #FCEFE2; --bad: #A8201A; --on: #FFFFFF; --g1: #0B7A4B; --g2: #CF7A22; --g3: #0B5FA5; color-scheme: light; }
 @media (prefers-color-scheme: dark) { :root:not([data-tema=terang]) { --bg: #0E1A1F; --panel: #16262D; --ink: #E8F1F0; --mut: #A3B8BD; --line: #2A3E46; --green: #4CC38A; --greens: #17372C; --blue: #6DB3F2; --blues: #1B3547; --warn: #F2A65A; --warns: #3A2A1B; --bad: #FF9C94; --on: #0E1A1F; --g1: #2FA06C; --g2: #C9782B; --g3: #3D8FD6; color-scheme: dark; } }
@@ -118,9 +118,9 @@ dialog iframe, dialog img { width: 100%; border: 0; border-radius: 8px; backgrou
 .papan { position: relative; overflow: hidden; display: flex; flex-direction: column; padding: clamp(28px, 4vw, 56px); background: #0B4F8C; color: #FFFFFF; }
 .papan > * { position: relative; } .papan svg { fill: #FFFFFF; } .papan .aksen { fill: #4CC38A; }
 .papan-merek { display: flex; align-items: center; gap: 14px; margin-bottom: auto; } .papan-merek .logo { width: 46px; flex: none; } .papan-merek span { display: block; } .papan-merek b { display: block; font-size: 25px; line-height: 1.1; } .papan-merek span span { color: #D3E5F5; }
-.papan-judul { max-width: 15ch; font-size: clamp(30px, 3.4vw, 46px); line-height: 1.1; font-weight: 600; letter-spacing: -.015em; text-wrap: balance; } .papan-ket { margin-top: 14px; color: #D3E5F5; font-size: 18px; }
-.papan .hias { position: absolute; width: min(125%, 760px); right: -34%; top: 4%; fill: #1561A4; } .papan .hias .aksen { fill: #12806B; } .papan .hias .ekor { display: none; }
-@media (max-width: 860px) { .gerbang { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; } .papan { padding: 22px 20px; } .papan-merek { margin: 0; } .papan-judul, .papan-ket { display: none; } .papan .hias { width: 250px; right: -110px; top: -90px; } .gerbang .masuk { min-height: 0; place-items: start center; padding: 36px 20px; } }
+.papan-judul { max-width: 15ch; font-size: clamp(30px, 3.4vw, 46px); line-height: 1.1; font-weight: 600; letter-spacing: -.015em; text-wrap: balance; }
+.papan .hias { position: absolute; width: min(105%, 700px); right: -30%; top: 6%; fill: #1259A0; } .papan .hias .aksen { fill: #1A69B2; }
+@media (max-width: 860px) { .gerbang { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; } .papan { padding: 22px 20px; } .papan-merek { margin: 0; } .papan-judul { display: none; } .papan .hias { width: 150px; right: -20px; top: -50px; } .gerbang .masuk { min-height: 0; place-items: start center; padding: 36px 20px; } }
 .sandi { position: relative; } .sandi input { padding-right: 86px !important; } .sandi button { position: absolute; right: 4px; top: 4px; min-height: 40px; padding: 0 12px; border: 0; background: none; color: var(--blue); font-weight: 600; cursor: pointer; }
 .tulang { display: grid; gap: 18px; } .tulang i { display: block; border-radius: 12px; background: var(--line); opacity: .6; animation: denyut 1.2s ease-in-out infinite alternate; } @keyframes denyut { to { opacity: .3; } }
 

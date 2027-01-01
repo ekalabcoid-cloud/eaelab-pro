@@ -121,7 +121,7 @@ window.PDF = (function () {
     }
     if (x.isi.length) bagian('Transaksi periode ini', x.isi);
     if (x.lalu.length) bagian('Piutang periode sebelumnya', x.lalu);
-    kaki(d, 1, 'Dicetak ' + H.tgl(H.hariIni(), true) + ' dari aplikasi EKALAB - Wahana Eco Lab');
+    kaki(d, 1, 'Dicetak ' + H.tgl(H.hariIni(), true) + ' dari aplikasi EAELAB Pro');
     return d.output('blob');
   }
   return { invoice: invoice, rekap: rekap };

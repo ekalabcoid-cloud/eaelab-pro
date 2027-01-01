@@ -167,7 +167,7 @@ Aplikasi.gambar = function (pindah) {
   if (!$('.rangka', app)) pasang(app, Kerangka.semua());
   Kerangka.menu(r.nama);
   var fokus = document.activeElement, fid = fokus && fokus.id, sel = fokus && 'selectionStart' in fokus ? [fokus.selectionStart, fokus.selectionEnd] : null, y = window.scrollY;
-  document.title = L.judul + ' · EKALAB';
+  document.title = L.judul + ' · EAELAB Pro';
   if (!ganti && L.jaga && L.jaga()) { if (L.segarkan) L.segarkan(); return; }              // formulir yang sedang diisi tidak digambar ulang
   pasang($('#isi'), L.gambar(r.arg));
   if (L.sesudah) L.sesudah(r.arg, ganti);
@@ -190,18 +190,18 @@ document.addEventListener('submit', function (e) { var f = KIRIM[e.target.getAtt
 ['input', 'change'].forEach(function (ev) { document.addEventListener(ev, function (e) { var n = e.target.getAttribute && e.target.getAttribute('data-' + ev); if (n && UBAH[n]) UBAH[n](e.target); }); });
 
 /* ---------- masuk, keluar, mulai */
-var LOGO = '<path d="M0 145 145 0l44 43L44 188z"/><path d="M29 217 217 29l44 44L73 261z"/><path d="M102 247 247 102l43 44-144 145z"/><path class="aksen" d="m185 16 36-36 43 43-36 36z"/><path class="aksen ekor" d="m26 267 36-36 43 43-36 36z"/>';
+var LOGO = '<path d="M31 2h38a6 6 0 0 1 0 12h-4v26l29 50a12 12 0 0 1-10 18H16A12 12 0 0 1 6 90l29-50V14h-4a6 6 0 0 1 0-12z"/><path class="aksen" d="M31 66h38l15 26a4 4 0 0 1-3 6H19a4 4 0 0 1-3-6z"/>';
 /** Bingkai halaman masuk: panel merek di kiri (di atas pada HP), formulir di kanan. */
 function bingkaiMasuk(form) {
-  var logo = function (k) { return new Html('<svg class="' + k + '" viewBox="-4 -24 298 338" aria-hidden="true">' + LOGO + '</svg>'); };
-  return h`<div class="gerbang"><header class="papan">${logo('hias')}<div class="papan-merek">${logo('logo')}<span><b>EKALAB</b><span>Wahana Eco Lab</span></span></div><p class="papan-judul">Kerjasama pengujian laboratorium dalam satu tempat.</p><p class="papan-ket">Pesanan, LHU, invoice, dan rekonsiliasi.</p></header><main class="masuk">${form}</main></div>`;
+  var logo = function (k) { return new Html('<svg class="' + k + '" viewBox="0 0 100 110" aria-hidden="true">' + LOGO + '</svg>'); };
+  return h`<div class="gerbang"><header class="papan">${logo('hias')}<div class="papan-merek">${logo('logo')}<span><b>EAELAB Pro</b><span>Laboratorium Lingkungan</span></span></div><p class="papan-judul">Kerjasama pengujian laboratorium dalam satu tempat.</p></header><main class="masuk">${form}</main></div>`;
 }
 function layarMasuk(info) {
   pasang($('#app'), bingkaiMasuk(h`<form data-kirim="masuk" autocomplete="on"><div><h1>Masuk</h1><p class="mut">${info || 'Gunakan akun yang diberikan Admin.'}</p></div>
   <div class="f"><label for="username">Username</label><input id="username" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required></div>
   <div class="f"><label for="sandi">Sandi</label>${isianSandi('sandi', 'current-password')}</div>
   <p class="galat" hidden></p><button class="tb hijau" type="submit">Masuk</button><p class="mut kaki-masuk">Lupa sandi? Hubungi Admin untuk mengatur ulang.</p></form>`));
-  document.title = 'Masuk · EKALAB'; $('#username').focus();
+  document.title = 'Masuk · EAELAB Pro'; $('#username').focus();
 }
 function isianSandi(id, ac) { return h`<div class="sandi"><input id="${id}" name="${id}" type="password" autocomplete="${ac}" required><button type="button" data-klik="lihatSandi" aria-label="Tampilkan sandi">Lihat</button></div>`; }
 KLIK.lihatSandi = function (a, b) { var i = b.previousElementSibling, t = i.type === 'password'; i.type = t ? 'text' : 'password'; b.textContent = t ? 'Tutup' : 'Lihat'; };
@@ -302,8 +302,8 @@ var Berkas = {
     }).catch(function (e) { if (e.kode !== 'SESI_HABIS') pesan(e.message, true); }).finally(function () { if (tombol) { tombol.disabled = false; tombol.removeAttribute('data-sibuk'); } });
   },
   tampil: function (blob, nama) {
-    var url = URL.createObjectURL(blob), pdf = blob.type === 'application/pdf', bisa = !pdf || (navigator.pdfViewerEnabled !== false && window.innerWidth > 760);
-    var d = Dialog.buka(h`<h2>${nama}</h2>${pdf ? (bisa ? h`<iframe title="${nama}" src="${url}"></iframe>` : h`<p>Berkas siap dibuka.</p>`) : h`<img alt="${nama}" src="${url}">`}<div class="baris"><button class="tb" type="button" data-klik="tutup">Tutup</button>${!bisa && h`<a class="tb" href="${url}" target="_blank" rel="noopener">Buka</a>`}<a class="tb hijau" href="${url}" download="${nama}">Unduh</a></div>`, true);
+    var url = URL.createObjectURL(blob), pdf = blob.type === 'application/pdf', bisa = !pdf || (window.self === window.top && navigator.pdfViewerEnabled !== false && window.innerWidth > 760);   // di dalam Google Sites, PDF dibuka di tab baru
+    var d = Dialog.buka(h`<h2>${nama}</h2>${pdf ? (bisa ? h`<iframe title="${nama}" src="${url}"></iframe>` : h`<p>Berkas siap dibuka.</p>`) : h`<img alt="${nama}" src="${url}">`}<div class="baris"><button class="tb" type="button" data-klik="tutup">Tutup</button>${!bisa && h`<a class="tb" href="${url}" target="_blank" rel="noopener">Buka di tab baru</a>`}<a class="tb hijau" href="${url}" download="${nama}">Unduh</a></div>`, true);
     d.sumber = url;
   }
 };
